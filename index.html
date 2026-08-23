@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dxer01uj8/image/upload/v1782748679/uploads/image-converter/vkn4umc2cwhkidnw6yle.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INNOHACK '26 | National Level 24-Hour Innovation Hackathon</title>
+  <meta name="description" content="INNOHACK '26 — a free 24-hour national hackathon in Erode, Tamil Nadu at Erode Sengunthar Engineering College (Autonomous). Code, build, and win ₹1,00,000+ in prizes." />
+
+  <!-- Premium Fonts: Syne & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="selection:bg-terracotta selection:text-white bg-parchment text-retroTeal min-h-screen antialiased overflow-x-hidden">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Retro Custom Cursor -->
+  <div class="cyber-cursor hidden md:block" id="cursor-dot"></div>
+  <div class="cyber-cursor-glow hidden md:block" id="cursor-glow"></div>
+
+  <!-- 3D Blueprint Background Canvas -->
+  <canvas id="anti-gravity-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Top Announcement Bar (Retro Blueprint Ribbon) -->
+  <div class="relative z-50 bg-retroTeal border-b-2 border-terracotta px-3 sm:px-4 py-2 text-center text-[10px] sm:text-xs font-mono text-parchment uppercase tracking-wider leading-snug">
+    <span>⚡ INNOHACK '26 · CODE · INNOVATE · AUTOMATE · IMPACT | Depts. of Robotics & Automation, Mechanical, EIE, ESEC (Autonomous)</span>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 left-0 w-full z-40 bg-parchment/95 border-b-2 border-parchmentBorder px-3 sm:px-8 py-2 sm:py-3.5 backdrop-blur-md transition-all shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-1.5 sm:gap-4">
+      
+      <!-- Logo & Title (Protected from collision on small screens) -->
+      <a href="#" class="flex items-center gap-1.5 sm:gap-3 group interactive-hover shrink min-w-0">
+        <img src="./assets/esec_logo.png" alt="ESEC Logo" class="w-7 h-7 xs:w-8 xs:h-8 sm:w-11 sm:h-11 object-contain transition group-hover:scale-105 shrink-0" />
+        <div class="min-w-0">
+          <div class="font-syne font-black text-sm xs:text-base sm:text-2xl tracking-tight sm:tracking-wider text-retroTeal flex items-center whitespace-nowrap">
+            INNOHACK<span class="text-terracotta ml-0.5 sm:ml-1 font-black">'26</span>
+          </div>
+          <div class="hidden md:block text-[8px] sm:text-[10px] font-mono tracking-widest text-retroTeal/70 uppercase truncate font-bold">CODE · INNOVATE · AUTOMATE · IMPACT</div>
+        </div>
+      </a>
+
+      <!-- Navigation Links (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-xs xl:text-sm font-bold uppercase tracking-wider text-retroTeal">
+        <a href="#about" class="nav-link hover:text-terracotta transition interactive-hover">About</a>
+        <a href="#domains" class="nav-link hover:text-terracotta transition interactive-hover">Domains</a>
+        <a href="#schedule" class="nav-link hover:text-terracotta transition interactive-hover">Schedule</a>
+        <a href="#prizes" class="nav-link hover:text-terracotta transition interactive-hover">Awards</a>
+        <a href="#patrons" class="nav-link hover:text-terracotta transition interactive-hover">Patrons</a>
+        <a href="#transport" class="nav-link hover:text-terracotta transition interactive-hover">Transport</a>
+        <a href="#faq" class="nav-link hover:text-terracotta transition interactive-hover">FAQ</a>
+      </nav>
+
+      <!-- CTA & Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <a href="https://forms.gle/cXMvHx4oX32pr9wN9" target="_blank" class="px-2.5 xs:px-3.5 sm:px-6 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl text-[10px] xs:text-xs sm:text-xs font-bold font-syne tracking-wider uppercase bg-terracotta hover:bg-terracottaDark text-white shadow-[2px_2px_0px_#1b3b4b] transition transform hover:-translate-y-0.5 interactive-hover flex items-center justify-center whitespace-nowrap gap-1 shrink-0">
+          <span>Register Now</span>
+          <i data-lucide="arrow-up-right" class="w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="lg:hidden p-1.5 sm:p-2 rounded-lg sm:rounded-xl border-2 border-retroTeal/30 bg-parchmentDark text-retroTeal hover:bg-parchment transition interactive-hover shrink-0">
+          <i data-lucide="menu" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Nav Menu -->
+    <div id="mobile-nav" class="hidden lg:hidden border-t-2 border-parchmentBorder bg-parchment px-4 sm:px-6 py-4 space-y-3 font-bold uppercase tracking-wider text-retroTeal text-xs animate-fadeIn">
+      <a href="#about" onclick="window.toggleMobileMenu()" class="block py-1.5 hover:text-terracotta transition">About</a>
+      <a href="#domains" onclick="window.toggleMobileMenu()" class="block py-1.5 hover:text-terracotta transition">Domains</a>
+      <a href="#schedule" onclick="window.toggleMobileMenu()" class="block py-1.5 hover:text-terracotta transition">Schedule</a>
+      <a href="#prizes" onclick="window.toggleMobileMenu()" class="block py-1.5 hover:text-terracotta transition">Awards</a>
+      <a href="#patrons" onclick="window.toggleMobileMenu()" class="block py-1.5 hover:text-terracotta transition">Patrons</a>
+      <a href="#transport" onclick="window.toggleMobileMenu()" class="block py-1.5 hover:text-terracotta transition">Transport</a>
+      <a href="#faq" onclick="window.toggleMobileMenu()" class="block py-1.5 hover:text-terracotta transition">FAQ</a>
+    </div>
+  </header>
+
+  <!-- Main Hero Section (Hacknova Retro Layout) -->
+  <main class="relative z-10">
+    <section class="min-h-[90vh] flex flex-col items-center justify-center px-4 sm:px-8 pt-8 sm:pt-16 pb-16 sm:pb-24 max-w-7xl mx-auto w-full">
+      
+      <!-- Organization Heritage Pill (Large & Bold) -->
+      <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 px-5 sm:px-7 py-2.5 sm:py-3 rounded-full border-2 border-retroTeal/30 bg-parchmentLight shadow-[3px_3px_0px_rgba(27,59,75,0.12)] mb-8 max-w-full text-center">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta text-white text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> Organized by
+        </span>
+        <div class="text-xs sm:text-base font-syne font-extrabold text-retroTeal flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <span>🤖 Robotics & Automation</span>
+          <span class="text-terracotta font-black">·</span>
+          <span>⚙️ Mechanical</span>
+          <span class="text-terracotta font-black">·</span>
+          <span>⚡ EIE</span>
+          <span class="text-retroTeal/40 hidden sm:inline">|</span>
+          <span class="font-mono text-terracotta font-bold">ESEC (Autonomous)</span>
+        </div>
+      </div>
+
+      <!-- Hero Header Content: Headline Section -->
+      <div class="text-center max-w-4xl mx-auto space-y-4 mb-8 w-full">
+        <div class="space-y-3">
+          <h1 class="text-4xl sm:text-6xl md:text-7xl xl:text-8xl font-syne font-black tracking-tight text-retroTeal leading-[1.05]" id="hero-gravity-title">
+            INNOVATE TODAY,<br/>
+            <span class="text-terracotta italic">IMPACT TOMORROW.</span>
+          </h1>
+
+          <!-- Prominent Grand Cash Prize Title Banner -->
+          <div class="pt-2 flex justify-center">
+            <div class="inline-flex items-center gap-3 px-5 sm:px-8 py-3 rounded-2xl bg-terracotta text-white shadow-[4px_4px_0px_#1b3b4b] border-2 border-retroTeal transform hover:scale-105 transition">
+              <div class="p-2 rounded-xl bg-white/20 flex items-center justify-center">
+                <i data-lucide="trophy" class="w-5 h-5 sm:w-6 sm:h-6 text-amber-300 animate-bounce" style="animation-duration: 2.5s;"></i>
+              </div>
+              <div class="text-left">
+                <div class="text-[9px] sm:text-[11px] font-mono font-bold tracking-widest uppercase text-white/90">NATIONAL CHAMPIONSHIP CASH AWARD</div>
+                <div class="text-xl sm:text-3xl font-syne font-black tracking-tight text-white leading-none">₹50,000 GRAND PRIZE</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-retroTeal/80 pt-2 flex items-center justify-center gap-2 max-w-3xl mx-auto">
+            <i data-lucide="atom" class="w-4 h-4 text-terracotta shrink-0 animate-spin" style="animation-duration: 10s;"></i>
+            A 24-HOUR NATIONAL LEVEL INTERDISCIPLINARY HACKATHON ON ROBOTICS, ELECTRONICS & MECHANICAL INNOVATION
+          </p>
+        </div>
+      </div>
+
+      <!-- DIRECTLY BELOW IMPACT TOMORROW: Expanded Full-Height Robot Innovation Container -->
+      <div class="w-full max-w-2xl sm:max-w-3xl mx-auto mb-10">
+        <div class="lux-card p-4 sm:p-6 w-full bg-parchmentLight border-2 border-retroTeal shadow-[8px_8px_0px_#1b3b4b] rounded-3xl relative overflow-hidden text-center">
+          
+          <!-- Container Header Ribbon -->
+          <div class="flex items-center justify-between border-b-2 border-parchmentBorder pb-3 mb-4 text-[11px] sm:text-xs font-mono text-retroTeal font-bold uppercase">
+            <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span> AUTONOMOUS ROBOTIC CORE</span>
+            <span class="text-terracotta font-mono font-bold text-xs">SYS.ONLINE // 2026</span>
+          </div>
+
+          <!-- Stylized Cybernetic Display Chamber with Full Robot View -->
+          <div class="robot-chamber relative w-full h-[460px] sm:h-[560px] md:h-[620px] rounded-2xl flex items-center justify-center overflow-hidden mb-4 p-2 sm:p-4">
+            <!-- Scan Grid & Radar Ring -->
+            <div class="robot-scan-grid"></div>
+            <div class="robot-radar-ring"></div>
+            <div class="robot-halo"></div>
+            
+            <!-- Floating Corner Tech Chips -->
+            <div class="absolute top-3 left-3 z-20 px-3 py-1.5 rounded-xl bg-black/70 backdrop-blur-md border border-cyan-400/50 text-[10px] sm:text-xs font-mono font-bold text-cyan-300 uppercase shadow-md flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>1 THz NEURAL MATRIX</span>
+            </div>
+
+            <!-- Full Humanoid Robot Image (Full Height Display) -->
+            <img src="./assets/robot_hero.png" alt="Innohack '26 Humanoid Robot" class="robot-hero-img max-h-full object-contain drop-shadow-[0_20px_45px_rgba(0,245,255,0.35)]" />
+            
+            <!-- Floating Specs Badge -->
+            <div class="absolute bottom-3 right-3 z-20 px-3.5 py-1.5 rounded-xl bg-terracotta text-white text-[10px] sm:text-xs font-mono font-bold uppercase shadow-md flex items-center gap-1.5">
+              <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+              <span>AUTONOMOUS AI UNIT</span>
+            </div>
+          </div>
+
+          <!-- 4 Quick Specs Row -->
+          <div class="grid grid-cols-4 gap-1 border-t-2 border-parchmentBorder pt-3 text-center font-mono">
+            <div class="p-1.5">
+              <div class="text-base sm:text-lg font-syne font-black text-retroTeal">24</div>
+              <div class="text-[9px] font-bold text-retroTeal/70 uppercase">Hours</div>
+            </div>
+            <div class="p-1.5 border-l border-parchmentBorder">
+              <div class="text-base sm:text-lg font-syne font-black text-retroTeal">08</div>
+              <div class="text-[9px] font-bold text-retroTeal/70 uppercase">Tracks</div>
+            </div>
+            <div class="p-1.5 border-l border-parchmentBorder">
+              <div class="text-base sm:text-lg font-syne font-black text-retroTeal">3-5</div>
+              <div class="text-[9px] font-bold text-retroTeal/70 uppercase">Squad</div>
+            </div>
+            <div class="p-1.5 border-l border-parchmentBorder">
+              <div class="text-base sm:text-lg font-syne font-black text-terracotta">₹50K</div>
+              <div class="text-[9px] font-bold text-terracotta uppercase">Prize</div>
+            </div>
+          </div>
+
+          <!-- Integrated 4-Box Countdown Timer Directly in Container -->
+          <div class="mt-4 pt-3.5 border-t-2 border-parchmentBorder">
+            <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-terracotta mb-2.5 text-center flex items-center justify-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              <span>24-HOUR HACKATHON COUNTDOWN</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3">
+              <div class="p-2.5 sm:p-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-center shadow-sm">
+                <div id="cd-days" class="text-xl sm:text-3xl font-syne font-black text-terracotta">00</div>
+                <div class="text-[9px] font-mono font-bold uppercase text-retroTeal/70">Days</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-center shadow-sm">
+                <div id="cd-hours" class="text-xl sm:text-3xl font-syne font-black text-retroTeal">00</div>
+                <div class="text-[9px] font-mono font-bold uppercase text-retroTeal/70">Hours</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-center shadow-sm">
+                <div id="cd-mins" class="text-xl sm:text-3xl font-syne font-black text-terracotta">00</div>
+                <div class="text-[9px] font-mono font-bold uppercase text-retroTeal/70">Mins</div>
+              </div>
+              <div class="p-2.5 sm:p-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-center shadow-sm">
+                <div id="cd-secs" class="text-xl sm:text-3xl font-syne font-black text-retroTeal">00</div>
+                <div class="text-[9px] font-mono font-bold uppercase text-retroTeal/70">Secs</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Below Robot Container: Description, Spec Badges, Action Buttons -->
+      <div class="text-center max-w-3xl mx-auto space-y-6 mb-12 w-full">
+        <p class="text-sm sm:text-base text-retroTeal/90 leading-relaxed font-medium max-w-2xl mx-auto">
+          Code, build hardware, and disrupt at Tamil Nadu's leading student innovation arena. Tackle 8 engineering domains, connect with mentors, and win grand cash awards.
+        </p>
+
+        <!-- 3 Spec Badges -->
+        <div class="flex flex-wrap justify-center items-center gap-2.5 sm:gap-4 pt-1">
+          <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-parchmentLight border-2 border-parchmentBorder shadow-[2px_2px_0px_#1b3b4b]">
+            <i data-lucide="clock" class="text-terracotta w-4 h-4"></i>
+            <div>
+              <div class="text-[9px] font-mono uppercase text-retroTeal/60 font-bold">Duration</div>
+              <div class="text-xs sm:text-sm font-bold font-syne text-retroTeal">24 Hours</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-parchmentLight border-2 border-parchmentBorder shadow-[2px_2px_0px_#1b3b4b]">
+            <i data-lucide="calendar" class="text-terracotta w-4 h-4"></i>
+            <div>
+              <div class="text-[9px] font-mono uppercase text-retroTeal/60 font-bold">Date</div>
+              <div class="text-xs sm:text-sm font-bold font-syne text-retroTeal">Sept 24–25, 2026</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-parchmentLight border-2 border-parchmentBorder shadow-[2px_2px_0px_#1b3b4b]">
+            <i data-lucide="map-pin" class="text-terracotta w-4 h-4"></i>
+            <div>
+              <div class="text-[9px] font-mono uppercase text-retroTeal/60 font-bold">Venue</div>
+              <div class="text-xs sm:text-sm font-bold font-syne text-retroTeal">ESEC Campus (Offline)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap justify-center items-center gap-3 sm:gap-4 pt-2">
+          <a href="https://forms.gle/cXMvHx4oX32pr9wN9" target="_blank" class="px-8 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-syne font-bold tracking-wider uppercase bg-terracotta hover:bg-terracottaDark text-white shadow-[4px_4px_0px_#1b3b4b] hover:shadow-[2px_2px_0px_#1b3b4b] transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2 interactive-hover">
+            <span>Register Your Team</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#domains" class="px-6 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-syne font-bold tracking-wider uppercase bg-parchmentLight hover:bg-parchmentDark text-retroTeal border-2 border-retroTeal shadow-[3px_3px_0px_#1b3b4b] transition flex items-center gap-2 interactive-hover">
+            <span>Explore Domains</span>
+            <i data-lucide="layers" class="w-4 h-4 text-terracotta"></i>
+          </a>
+          <a href="https://chat.whatsapp.com/CFnmH4QfqFo3ijpJb76fGe" target="_blank" class="px-5 py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-syne font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-[3px_3px_0px_#1b3b4b] transition flex items-center gap-2 interactive-hover">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Community</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Stat Badges Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-5xl w-full mt-4">
+        <div class="lux-card p-6 rounded-2xl text-left tilt-card interactive-hover bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="flex items-center justify-between mb-2">
+            <i data-lucide="trophy" class="w-8 h-8 text-terracotta"></i>
+            <span class="px-2.5 py-0.5 rounded-full bg-terracotta/10 text-terracotta font-mono font-bold text-[10px] uppercase">Winner</span>
+          </div>
+          <div class="text-3xl sm:text-4xl font-syne font-black text-retroTeal">₹50,000</div>
+          <div class="text-xs font-mono font-bold text-retroTeal/70 uppercase mt-1">Grand Cash Prize</div>
+        </div>
+        <div class="lux-card p-6 rounded-2xl text-left tilt-card interactive-hover bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="flex items-center justify-between mb-2">
+            <i data-lucide="zap" class="w-8 h-8 text-retroTeal"></i>
+            <span class="px-2.5 py-0.5 rounded-full bg-retroTeal/10 text-retroTeal font-mono font-bold text-[10px] uppercase">Format</span>
+          </div>
+          <div class="text-3xl sm:text-4xl font-syne font-black text-retroTeal">24 Hours</div>
+          <div class="text-xs font-mono font-bold text-retroTeal/70 uppercase mt-1">Non-Stop Innovation</div>
+        </div>
+        <div class="lux-card p-6 rounded-2xl text-left tilt-card interactive-hover bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="flex items-center justify-between mb-2">
+            <i data-lucide="users" class="w-8 h-8 text-terracotta"></i>
+            <span class="px-2.5 py-0.5 rounded-full bg-terracotta/10 text-terracotta font-mono font-bold text-[10px] uppercase">Scale</span>
+          </div>
+          <div class="text-3xl sm:text-4xl font-syne font-black text-retroTeal">100+ Teams</div>
+          <div class="text-xs font-mono font-bold text-retroTeal/70 uppercase mt-1">Shortlisted Finalists</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-8 max-w-6xl mx-auto">
+      <div class="lux-card p-8 sm:p-14 rounded-3xl bg-parchmentLight border-2 border-parchmentBorder text-center shadow-[4px_4px_0px_#1b3b4b]">
+        
+        <div class="retro-divider text-xs sm:text-sm font-mono uppercase tracking-widest text-terracotta mb-4">
+          ═══ EVENT OVERVIEW ═══
+        </div>
+        
+        <h2 class="text-3xl sm:text-5xl font-syne font-black text-retroTeal mt-2 leading-tight">WELCOME TO INNOHACK '26</h2>
+        
+        <p class="text-retroTeal/90 text-sm sm:text-base leading-relaxed max-w-4xl mx-auto mt-6 font-medium">
+          Organized by the Departments of <b class="text-terracotta font-bold">Robotics & Automation, Mechanical, and Electronics & Instrumentation Engineering (EIE)</b> at <b class="text-retroTeal font-extrabold">Erode Sengunthar Engineering College (Autonomous)</b>, Erode, Tamil Nadu — your gateway to a world of possibilities, where passionate engineers and innovators come together to unleash their creativity, solve real-world challenges, and make a meaningful difference.
+        </p>
+        
+        <p class="text-sm md:text-lg font-black uppercase tracking-wider text-terracotta font-syne mt-4">
+          24 Hours. No limits. Just you, your squad, and an idea that could change everything.
+        </p>
+        
+        <!-- Key Highlights Row (4 Pillars) -->
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-10 text-left">
+          <div class="p-4 rounded-2xl bg-parchment border-2 border-parchmentBorder flex flex-col gap-2 reveal-on-scroll">
+            <i data-lucide="award" class="w-6 h-6 text-terracotta"></i>
+            <span class="text-xs font-bold font-syne text-retroTeal">1:1 Mentoring</span>
+            <span class="text-[10px] text-retroTeal/70">Direct feedback from tech experts</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment border-2 border-parchmentBorder flex flex-col gap-2 reveal-on-scroll">
+            <i data-lucide="rocket" class="w-6 h-6 text-terracotta"></i>
+            <span class="text-xs font-bold font-syne text-retroTeal">Incubation Entry</span>
+            <span class="text-[10px] text-retroTeal/70">Startup acceleration support</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment border-2 border-parchmentBorder flex flex-col gap-2 reveal-on-scroll">
+            <i data-lucide="cpu" class="w-6 h-6 text-retroTeal"></i>
+            <span class="text-xs font-bold font-syne text-retroTeal">Hardware Labs</span>
+            <span class="text-[10px] text-retroTeal/70">Rapid testing & bench tools</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-parchment border-2 border-parchmentBorder flex flex-col gap-2 reveal-on-scroll">
+            <i data-lucide="trophy" class="w-6 h-6 text-terracotta"></i>
+            <span class="text-xs font-bold font-syne text-retroTeal">₹50,000 Cash Pool</span>
+            <span class="text-[10px] text-retroTeal/70">Grand cash prizes & awards</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Problem Tracks / Domains Section (Hacknova 8-Domains Grid) -->
+    <section id="domains" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto border-t-2 border-parchmentBorder">
+      <div class="text-center mb-16">
+        <h2 class="retro-divider text-2xl sm:text-4xl font-syne font-black text-retroTeal uppercase tracking-wider">
+          8 INNOVATION DOMAINS
+        </h2>
+        <p class="text-xs font-mono font-bold uppercase text-retroTeal/70 mt-2">Pick your challenge vertical and build scalable solutions</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Track 1: AgriTech & GreenTech 🌱 -->
+        <div onclick="window.showTrackDetail('agritech')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            🌱
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 01</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">AgriTech & GreenTech 🌱</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            Smart farming systems, automated crop health monitoring, and precision agriculture tools.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-3.5 h-3.5" loading="lazy">Python</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" class="w-3.5 h-3.5" loading="lazy">Arduino</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" class="w-3.5 h-3.5" loading="lazy">RPi</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Track 2: Robotics & Drones 🤖 -->
+        <div onclick="window.showTrackDetail('robotics')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            🤖
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 02</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">Robotics & Drones 🤖</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            Autonomous mobile robots, unmanned aerial systems (drones), and robotic kinematic controllers.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-3.5 h-3.5" loading="lazy">Python</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" class="w-3.5 h-3.5" loading="lazy">C++</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" class="w-3.5 h-3.5" loading="lazy">OpenCV</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Track 3: Healthcare & Assistive Technology 🏥 -->
+        <div onclick="window.showTrackDetail('healthcare')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            🏥
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 03</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">Healthcare & Assistive Tech 🏥</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            Intelligent medical diagnosis, patient care telemetry, bio-sensors, and assistive devices.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-3.5 h-3.5" loading="lazy">Python</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="w-3.5 h-3.5" loading="lazy">TensorFlow</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" class="w-3.5 h-3.5" loading="lazy">Arduino</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Track 4: Sustainable & Clean Technology ♻️ -->
+        <div onclick="window.showTrackDetail('sustainability')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            ♻️
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 04</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">Sustainable & Clean Tech ♻️</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            Renewable energy optimization, carbon tracking, waste recycling systems, and green power grids.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-3.5 h-3.5" loading="lazy">Python</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" class="w-3.5 h-3.5" loading="lazy">RPi</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" class="w-3.5 h-3.5" loading="lazy">Firebase</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Track 5: Industrial Automation & Smart Manufacturing ⚙️ -->
+        <div onclick="window.showTrackDetail('manufacturing')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            ⚙️
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 05</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">Industrial Automation ⚙️</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            IoT-driven factory operations, digital twins, PLC interfaces, and predictive machine diagnostics.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" class="w-3.5 h-3.5" loading="lazy">Arduino</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-3.5 h-3.5" loading="lazy">Python</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" class="w-3.5 h-3.5" loading="lazy">Node.js</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Track 6: AI, Electronics & Intelligent Systems 🧠 -->
+        <div onclick="window.showTrackDetail('ai_electronics')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            🧠
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 06</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">AI & Intelligent Systems 🧠</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            Edge AI neural processing, embedded intelligent circuits, computer vision, and smart sensors.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" class="w-3.5 h-3.5" loading="lazy">TensorFlow</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" class="w-3.5 h-3.5" loading="lazy">PyTorch</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" class="w-3.5 h-3.5" loading="lazy">Arduino</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Track 7: Smart Cities & Mobility 🚗 -->
+        <div onclick="window.showTrackDetail('smart_cities')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            🚗
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 07</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">Smart Cities & Mobility 🚗</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            Congestion-aware routing, smart parking networks, automated transit systems, and EV chargers.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-3.5 h-3.5" loading="lazy">Python</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" class="w-3.5 h-3.5" loading="lazy">Node.js</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="w-3.5 h-3.5" loading="lazy">React</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+        <!-- Track 8: Open Innovation 💡 -->
+        <div onclick="window.showTrackDetail('open')" class="lux-card p-6 rounded-3xl relative overflow-hidden group tilt-card cursor-pointer interactive-hover bg-parchmentLight">
+          <div class="w-14 h-14 rounded-2xl bg-parchment border-2 border-parchmentBorder flex items-center justify-center mb-5 text-3xl group-hover:scale-110 transition shadow-sm">
+            💡
+          </div>
+          <div class="text-[10px] font-mono font-bold text-terracotta uppercase">Domain 08</div>
+          <h3 class="text-xl font-syne font-bold text-retroTeal mt-1 mb-2">Open Innovation 💡</h3>
+          <p class="text-retroTeal/80 text-xs leading-relaxed mb-4">
+            Build any software or hardware solution addressing vital community, societal, or industrial needs.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="w-3.5 h-3.5" loading="lazy">React</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" class="w-3.5 h-3.5" loading="lazy">Firebase</span>
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-parchment border border-parchmentBorder text-[10px] font-mono text-retroTeal"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" class="w-3.5 h-3.5" loading="lazy">Node.js</span>
+          </div>
+          <div class="text-xs font-bold font-syne text-terracotta group-hover:underline flex items-center gap-1">
+            Explore Track <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Hackathon Journey / Roadmap Section -->
+    <section id="schedule" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto border-t-2 border-parchmentBorder">
+      <div class="text-center mb-16">
+        <h2 class="retro-divider text-2xl sm:text-4xl font-syne font-black text-retroTeal uppercase tracking-wider">
+          HACKATHON JOURNEY
+        </h2>
+        <p class="text-xs font-mono font-bold uppercase text-retroTeal/70 mt-2">Key milestones from registration to the grand finale</p>
+      </div>
+
+      <!-- Schedule Switcher Buttons -->
+      <div class="flex items-center justify-center gap-3 mb-12">
+        <button id="day1-btn" class="px-6 py-2.5 rounded-xl font-syne font-bold text-xs sm:text-sm bg-terracotta text-white shadow-[3px_3px_0px_#1b3b4b] transition interactive-hover">
+          Roadmap Phases
+        </button>
+        <button id="day2-btn" class="px-6 py-2.5 rounded-xl font-syne font-bold text-xs sm:text-sm border-2 border-retroTeal bg-parchmentLight text-retroTeal hover:bg-parchmentDark transition interactive-hover">
+          Grand Finale Schedule
+        </button>
+      </div>
+
+      <!-- Timeline Container -->
+      <div class="relative min-h-[300px] lux-card p-8 sm:p-12 rounded-3xl bg-parchmentLight border-2 border-parchmentBorder overflow-hidden shadow-[4px_4px_0px_#1b3b4b]">
+        
+        <!-- Timeline track line -->
+        <div class="timeline-line hidden md:block"></div>
+
+        <!-- Timeline Items (Dynamic) -->
+        <div id="timeline-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Node detail card -->
+        <div id="timeline-detail-card" class="mt-8 p-6 rounded-2xl bg-parchment border-2 border-parchmentBorder hidden animate-fadeIn">
+          <div class="flex items-start justify-between">
+            <div>
+              <span id="detail-time" class="text-xs font-mono font-bold text-terracotta">Phase 01</span>
+              <h4 id="detail-title" class="text-xl font-syne font-bold text-retroTeal mt-1">Abstract PPT Submission</h4>
+              <p id="detail-desc" class="text-sm text-retroTeal/80 mt-2">Description</p>
+            </div>
+            <div id="detail-badge" class="px-3 py-1 rounded-full bg-terracotta text-white text-xs font-mono font-bold uppercase">
+              Phase Status
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards & Recognition (Hacknova Style) -->
+    <section id="prizes" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto border-t-2 border-parchmentBorder">
+      <div class="text-center mb-16">
+        <h2 class="retro-divider text-2xl sm:text-4xl font-syne font-black text-retroTeal uppercase tracking-wider">
+          AWARDS & RECOGNITION
+        </h2>
+        <p class="text-xs font-mono font-bold uppercase text-retroTeal/70 mt-2">Grand cash prizes, trophies, certificates, and incubator access</p>
+      </div>
+
+      <!-- Main Highlight Trophy Card -->
+      <div class="flex justify-center max-w-xl mx-auto mb-16 reveal-on-scroll">
+        <!-- Grand Prize Winner Card -->
+        <div class="w-full lux-card p-8 sm:p-12 rounded-3xl text-center tilt-card border-2 border-terracotta bg-parchmentLight shadow-[6px_6px_0px_#1b3b4b] relative interactive-hover">
+          <div class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-terracotta text-white font-syne font-bold text-xs uppercase tracking-wider mb-4 shadow-sm">
+            <i data-lucide="award" class="w-4 h-4"></i> Grand Finale Champion
+          </div>
+          <div class="w-20 h-20 mx-auto rounded-3xl bg-parchment border-2 border-terracotta flex items-center justify-center text-4xl mb-4 shadow-sm">
+            🏆
+          </div>
+          <div class="text-xs uppercase font-mono font-bold tracking-widest text-terracotta">National Champion Cash Award</div>
+          <div class="text-5xl sm:text-6xl font-syne font-black text-retroTeal my-3">₹50,000</div>
+          <p class="text-xs sm:text-sm text-retroTeal/80 font-medium max-w-md mx-auto">Grand Cash Prize + Championship Trophy + Direct Incubation Entry + Premium Swag Kits</p>
+        </div>
+      </div>
+
+      <!-- 6 Special Category Stamp Badges -->
+      <div class="text-center mb-10">
+        <h3 class="text-xl sm:text-2xl font-syne font-extrabold text-retroTeal uppercase">Special Category Honours</h3>
+        <p class="text-xs text-retroTeal/70 mt-1 font-mono">Recognizing outstanding innovations across dedicated verticals</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
+        
+        <div class="retro-stamp p-4 text-center interactive-hover group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition">⭐</div>
+          <div class="font-syne font-bold text-xs text-retroTeal uppercase">National Champion</div>
+          <p class="text-[10px] text-retroTeal/70 font-mono mt-1">Best Overall Architecture</p>
+        </div>
+
+        <div class="retro-stamp p-4 text-center interactive-hover group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition">🧠</div>
+          <div class="font-syne font-bold text-xs text-retroTeal uppercase">Best AI Innovation</div>
+          <p class="text-[10px] text-retroTeal/70 font-mono mt-1">Advanced Neural Model</p>
+        </div>
+
+        <div class="retro-stamp p-4 text-center interactive-hover group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition">🌍</div>
+          <div class="font-syne font-bold text-xs text-retroTeal uppercase">Best Social Impact</div>
+          <p class="text-[10px] text-retroTeal/70 font-mono mt-1">Societal Challenge</p>
+        </div>
+
+        <div class="retro-stamp p-4 text-center interactive-hover group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition">🚀</div>
+          <div class="font-syne font-bold text-xs text-retroTeal uppercase">Best Startup Pitch</div>
+          <p class="text-[10px] text-retroTeal/70 font-mono mt-1">Commercial Traction</p>
+        </div>
+
+        <div class="retro-stamp p-4 text-center interactive-hover group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition">🌱</div>
+          <div class="font-syne font-bold text-xs text-retroTeal uppercase">Best Sustainability</div>
+          <p class="text-[10px] text-retroTeal/70 font-mono mt-1">GreenTech Excellence</p>
+        </div>
+
+        <div class="retro-stamp p-4 text-center interactive-hover group">
+          <div class="text-2xl mb-2 group-hover:scale-110 transition">👩‍💻</div>
+          <div class="font-syne font-bold text-xs text-retroTeal uppercase">Best Women-Led</div>
+          <p class="text-[10px] text-retroTeal/70 font-mono mt-1">Female Tech Innovators</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Patrons Section -->
+    <section id="patrons" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto border-t-2 border-parchmentBorder">
+      <div class="text-center mb-16">
+        <h2 class="retro-divider text-2xl sm:text-4xl font-syne font-black text-retroTeal uppercase tracking-wider">
+          OUR PATRONS
+        </h2>
+        <p class="text-xs font-mono font-bold uppercase text-retroTeal/70 mt-2">Guiding the Vision of Innovation and Technical Excellence</p>
+      </div>
+
+      <!-- Chief Patrons -->
+      <h4 class="text-xs font-mono font-bold uppercase tracking-widest text-terracotta mb-8 text-center">═══ CHIEF PATRONS ═══</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        
+        <div class="lux-card p-6 rounded-3xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-28 h-28 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/kamalamurugan.png" alt="Thiru. G. Kamalamurugan" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-2xl">GK</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-base">Thiru. G. Kamalamurugan</h5>
+          <p class="text-[10px] font-mono font-bold uppercase text-terracotta mt-1">President & Correspondent</p>
+        </div>
+
+        <div class="lux-card p-6 rounded-3xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-28 h-28 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/thangaraj.png" alt="Thiru. S.N. Thangaraju" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-2xl">ST</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-base">Thiru. S.N. Thangaraju</h5>
+          <p class="text-[10px] font-mono font-bold uppercase text-terracotta mt-1">Secretary</p>
+        </div>
+
+        <div class="lux-card p-6 rounded-3xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-28 h-28 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/principal.png" alt="Dr. V. Venkatachalam" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-2xl">VV</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-base">Dr. V. Venkatachalam</h5>
+          <p class="text-[10px] font-mono font-bold uppercase text-terracotta mt-1">Principal</p>
+        </div>
+
+        <div class="lux-card p-6 rounded-3xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-28 h-28 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/senthilkumar.png" alt="Thiru. S. Senthilkumar" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-2xl">SS</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-base">Thiru. S. Senthilkumar</h5>
+          <p class="text-[10px] font-mono font-bold uppercase text-terracotta mt-1">Treasurer</p>
+        </div>
+
+      </div>
+
+      <!-- Co Patrons -->
+      <h4 class="text-xs font-mono font-bold uppercase tracking-widest text-terracotta mb-8 text-center">═══ ADVISORY & CO-PATRONS ═══</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+        
+        <div class="lux-card p-5 rounded-2xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/swaminathan.png" alt="Thiru. A.P.V. Saminathan" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-lg">AS</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-sm">Thiru. A.P.V. Saminathan</h5>
+          <p class="text-[9px] font-mono font-bold uppercase text-retroTeal/70 mt-1">Vice-President</p>
+        </div>
+
+        <div class="lux-card p-5 rounded-2xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/balusamy.png" alt="Thiru. P.C. Balusamy" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-lg">PB</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-sm">Thiru. P.C. Balusamy</h5>
+          <p class="text-[9px] font-mono font-bold uppercase text-retroTeal/70 mt-1">Vice-President</p>
+        </div>
+
+        <div class="lux-card p-5 rounded-2xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/dharmalingam.png" alt="Thiru. V. Dharmalingam" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-lg">VD</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-sm">Thiru. V. Dharmalingam</h5>
+          <p class="text-[9px] font-mono font-bold uppercase text-retroTeal/70 mt-1">Joint Secretary</p>
+        </div>
+
+        <div class="lux-card p-5 rounded-2xl text-center flex flex-col items-center bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="w-24 h-24 rounded-2xl overflow-hidden bg-parchment border-2 border-parchmentBorder mb-4 flex items-center justify-center text-retroTeal shadow-sm">
+            <img src="./assets/patrons/poorani.png" alt="Dr. S. Poorani" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden font-syne font-bold text-lg">SP</span>
+          </div>
+          <h5 class="font-syne font-bold text-retroTeal text-sm">Dr. S. Poorani</h5>
+          <p class="text-[9px] font-mono font-bold uppercase text-retroTeal/70 mt-1">Joint Secretary</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Campus Transport Section -->
+    <section id="transport" class="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto border-t-2 border-parchmentBorder">
+      <div class="text-center mb-12">
+        <h2 class="retro-divider text-2xl sm:text-4xl font-syne font-black text-retroTeal uppercase tracking-wider">
+          CAMPUS TRANSPORT
+        </h2>
+        <p class="text-retroTeal/70 text-xs mt-2 font-mono font-bold">41 official college buses with free connectivity across key transit junctions</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10 text-left">
+        <div class="lux-card p-5 rounded-2xl bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="text-xs font-mono font-bold text-terracotta mb-1">Erode Junction (ED)</div>
+          <div class="text-lg font-black font-syne text-retroTeal">22 KM</div>
+          <p class="text-[11px] text-retroTeal/70 mt-1">Direct shuttles and frequent town routes (Route 12, 18, 24).</p>
+        </div>
+        <div class="lux-card p-5 rounded-2xl bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="text-xs font-mono font-bold text-terracotta mb-1">Perundurai Bus Stand</div>
+          <div class="text-lg font-black font-syne text-retroTeal">8 KM</div>
+          <p class="text-[11px] text-retroTeal/70 mt-1">Transit vans and mini-buses direct to Thudupathi.</p>
+        </div>
+        <div class="lux-card p-5 rounded-2xl bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="text-xs font-mono font-bold text-terracotta mb-1">Erode Central Bus Stand</div>
+          <div class="text-lg font-black font-syne text-retroTeal">20 KM</div>
+          <p class="text-[11px] text-retroTeal/70 mt-1">Inter-district state buses from all major cities.</p>
+        </div>
+        <div class="lux-card p-5 rounded-2xl bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="text-xs font-mono font-bold text-terracotta mb-1">Coimbatore Airport (CJB)</div>
+          <div class="text-lg font-black font-syne text-retroTeal">75 KM</div>
+          <p class="text-[11px] text-retroTeal/70 mt-1">Direct NH-544 four-lane express highway corridor.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        
+        <div class="lux-card p-6 rounded-2xl space-y-3 bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-terracotta">ROUTE #01 · BUS 01</span>
+            <span class="text-xs text-retroTeal/60 font-mono font-bold">06:40 AM</span>
+          </div>
+          <h4 class="font-syne font-bold text-retroTeal text-base">Kundadam ⇄ ESEC Campus</h4>
+          <p class="text-xs text-retroTeal/80 leading-relaxed">Via: Kundadam → Kovil Vazhi → Koduvai → Kangeyam → Perundurai</p>
+          <div class="pt-2 border-t border-parchmentBorder flex items-center justify-between text-xs font-mono">
+            <div>
+              <div class="text-[9px] text-retroTeal/60 uppercase font-bold">Driver Contact</div>
+              <div class="text-retroTeal font-bold">+91 98417 88501</div>
+            </div>
+            <a href="tel:+919841788501" class="px-3 py-1.5 rounded-lg bg-terracotta text-white hover:bg-terracottaDark transition font-bold">Call</a>
+          </div>
+        </div>
+
+        <div class="lux-card p-6 rounded-2xl space-y-3 bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-terracotta">ROUTE #20 · BUS 20</span>
+            <span class="text-xs text-retroTeal/60 font-mono font-bold">07:40 AM</span>
+          </div>
+          <h4 class="font-syne font-bold text-retroTeal text-base">Erode Central ⇄ ESEC</h4>
+          <p class="text-xs text-retroTeal/80 leading-relaxed">Via: Erode Bus Stand → Surampatty → Collectorate → Thindal → Perundurai</p>
+          <div class="pt-2 border-t border-parchmentBorder flex items-center justify-between text-xs font-mono">
+            <div>
+              <div class="text-[9px] text-retroTeal/60 uppercase font-bold">Driver Contact</div>
+              <div class="text-retroTeal font-bold">+91 97887 97636</div>
+            </div>
+            <a href="tel:+919788797636" class="px-3 py-1.5 rounded-lg bg-terracotta text-white hover:bg-terracottaDark transition font-bold">Call</a>
+          </div>
+        </div>
+
+        <div class="lux-card p-6 rounded-2xl space-y-3 bg-parchmentLight border-2 border-parchmentBorder">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold text-terracotta">ROUTE #12 · BUS 12</span>
+            <span class="text-xs text-retroTeal/60 font-mono font-bold">07:25 AM</span>
+          </div>
+          <h4 class="font-syne font-bold text-retroTeal text-base">Tirupur ⇄ ESEC Campus</h4>
+          <p class="text-xs text-retroTeal/80 leading-relaxed">Via: Tirupur → Vavipalayam → Uthukuli RS → Perundurai Four Road</p>
+          <div class="pt-2 border-t border-parchmentBorder flex items-center justify-between text-xs font-mono">
+            <div>
+              <div class="text-[9px] text-retroTeal/60 uppercase font-bold">Driver Contact</div>
+              <div class="text-retroTeal font-bold">+91 98424 25522</div>
+            </div>
+            <a href="tel:+919842425522" class="px-3 py-1.5 rounded-lg bg-terracotta text-white hover:bg-terracottaDark transition font-bold">Call</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Campus Location Card -->
+      <div class="lux-card p-6 md:p-8 rounded-3xl border-2 border-parchmentBorder flex flex-col md:flex-row items-center justify-between gap-6 bg-parchmentLight relative overflow-hidden group shadow-[4px_4px_0px_#1b3b4b]">
+        <div class="space-y-3 relative z-10 max-w-lg text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-parchment border border-parchmentBorder text-xs font-mono text-terracotta font-bold">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>Official Campus Venue Coordinates</span>
+          </div>
+          <h4 class="font-syne font-black text-xl text-retroTeal">Erode Sengunthar Engineering College (Autonomous)</h4>
+          <p class="text-retroTeal/80 text-xs leading-relaxed font-sans font-medium">
+            Thudupathi Post, Perundurai, Erode, Tamil Nadu - 638057. Located on the main NH-544 corridor, easily reachable via public transit and official college bus lines.
+          </p>
+        </div>
+        <div class="shrink-0 relative z-10">
+          <a href="https://maps.app.goo.gl/k9V4S8f1rDdQf3Lh8" target="_blank" class="px-6 py-3.5 rounded-xl font-bold bg-retroTeal text-white hover:bg-retroTealDark shadow-[3px_3px_0px_#c85a32] transition flex items-center gap-2 interactive-hover text-sm">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Google Maps Direction</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 sm:py-28 px-4 sm:px-8 max-w-4xl mx-auto border-t-2 border-parchmentBorder">
+      <div class="text-center mb-16">
+        <h2 class="retro-divider text-2xl sm:text-4xl font-syne font-black text-retroTeal uppercase tracking-wider">
+          FREQUENTLY ASKED
+        </h2>
+        <p class="text-retroTeal/70 text-xs font-mono font-bold uppercase mt-2">Essential rules, guidelines, and attendee info</p>
+      </div>
+
+      <div class="space-y-4">
+        
+        <div class="lux-card rounded-2xl overflow-hidden border-2 border-parchmentBorder bg-parchmentLight">
+          <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-left group interactive-hover">
+            <span class="text-base font-bold text-retroTeal group-hover:text-terracotta transition">Is there any registration fee?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-retroTeal/30 flex items-center justify-center transition text-retroTeal"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+          </button>
+          <div class="faq-content overflow-hidden transition-all duration-300 max-h-0 opacity-0 px-6">
+            <p class="text-sm text-retroTeal/80 leading-relaxed font-sans pb-6">No, registrations for the event are entirely free of charge and open to all engineering students.</p>
+          </div>
+        </div>
+
+        <div class="lux-card rounded-2xl overflow-hidden border-2 border-parchmentBorder bg-parchmentLight">
+          <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-left group interactive-hover">
+            <span class="text-base font-bold text-retroTeal group-hover:text-terracotta transition">Should we stay on campus overnight?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-retroTeal/30 flex items-center justify-center transition text-retroTeal"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+          </button>
+          <div class="faq-content overflow-hidden transition-all duration-300 max-h-0 opacity-0 px-6">
+            <p class="text-sm text-retroTeal/80 leading-relaxed font-sans pb-6">Yes, we ask that all shortlisted participants stay on campus throughout the 24-hour hackathon duration for evaluation rounds.</p>
+          </div>
+        </div>
+
+        <div class="lux-card rounded-2xl overflow-hidden border-2 border-parchmentBorder bg-parchmentLight">
+          <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-left group interactive-hover">
+            <span class="text-base font-bold text-retroTeal group-hover:text-terracotta transition">What are the facilities arranged by the organizers?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-retroTeal/30 flex items-center justify-center transition text-retroTeal"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+          </button>
+          <div class="faq-content overflow-hidden transition-all duration-300 max-h-0 opacity-0 px-6">
+            <p class="text-sm text-retroTeal/80 leading-relaxed font-sans pb-6">The college organizes comfortable overnight accommodations, regular meals (breakfast, lunch, dinner), caffeine pits, and customized swag kits.</p>
+          </div>
+        </div>
+
+        <div class="lux-card rounded-2xl overflow-hidden border-2 border-parchmentBorder bg-parchmentLight">
+          <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-left group interactive-hover">
+            <span class="text-base font-bold text-retroTeal group-hover:text-terracotta transition">I am a newbie, can I hack?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-retroTeal/30 flex items-center justify-center transition text-retroTeal"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+          </button>
+          <div class="faq-content overflow-hidden transition-all duration-300 max-h-0 opacity-0 px-6">
+            <p class="text-sm text-retroTeal/80 leading-relaxed font-sans pb-6">Absolutely! Dedicated mentors will be rotating during the hackathon to assist teams on system architecture and hardware debugging.</p>
+          </div>
+        </div>
+
+        <div class="lux-card rounded-2xl overflow-hidden border-2 border-parchmentBorder bg-parchmentLight">
+          <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-left group interactive-hover">
+            <span class="text-base font-bold text-retroTeal group-hover:text-terracotta transition">Does this hackathon cover both software and hardware projects?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-retroTeal/30 flex items-center justify-center transition text-retroTeal"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+          </button>
+          <div class="faq-content overflow-hidden transition-all duration-300 max-h-0 opacity-0 px-6">
+            <p class="text-sm text-retroTeal/80 leading-relaxed font-sans pb-6">Yes! Students are fully welcome to build either software solutions or edge hardware and robotics prototypes.</p>
+          </div>
+        </div>
+
+        <div class="lux-card rounded-2xl overflow-hidden border-2 border-parchmentBorder bg-parchmentLight">
+          <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 p-6 text-left group interactive-hover">
+            <span class="text-base font-bold text-retroTeal group-hover:text-terracotta transition">What is the allowed team size for the hackathon?</span>
+            <span class="faq-icon shrink-0 w-8 h-8 rounded-full border border-retroTeal/30 flex items-center justify-center transition text-retroTeal"><i data-lucide="chevron-down" class="w-4 h-4"></i></span>
+          </button>
+          <div class="faq-content overflow-hidden transition-all duration-300 max-h-0 opacity-0 px-6">
+            <p class="text-sm text-retroTeal/80 leading-relaxed font-sans pb-6">Teams can have between 3 to 5 members. Inter-college teams and inter-departmental squads are fully welcome!</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-step Registration Modal -->
+  <div id="reg-modal" class="fixed inset-0 z-50 bg-retroTeal/80 backdrop-blur-md hidden flex items-center justify-center p-6">
+    <div class="lux-card bg-parchmentLight p-8 rounded-3xl max-w-lg w-full border-2 border-terracotta relative shadow-[8px_8px_0px_#1b3b4b] max-h-[90vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button onclick="window.closeModal()" class="absolute top-6 right-6 text-retroTeal/60 hover:text-retroTeal interactive-hover">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <!-- Modal Title -->
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-2xl font-syne font-black text-retroTeal">Join INNOHACK '26</h3>
+        <p class="text-xs font-mono font-bold uppercase text-retroTeal/70 mt-1">Submit your squad details for screening</p>
+      </div>
+
+      <!-- Steps indicator -->
+      <div class="flex items-center justify-between mb-8 max-w-xs mx-auto text-xs font-mono">
+        <div class="flex flex-col items-center gap-1.5">
+          <div id="ind-step-1" class="w-8 h-8 rounded-full bg-terracotta text-white font-bold flex items-center justify-center">1</div>
+          <span class="text-retroTeal font-bold">Team</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-parchmentBorder mx-2" id="line-step-1"></div>
+        <div class="flex flex-col items-center gap-1.5">
+          <div id="ind-step-2" class="w-8 h-8 rounded-full bg-parchment border-2 border-parchmentBorder text-retroTeal font-bold flex items-center justify-center">2</div>
+          <span class="text-retroTeal/60" id="txt-step-2">Leader</span>
+        </div>
+        <div class="h-0.5 flex-1 bg-parchmentBorder mx-2" id="line-step-2"></div>
+        <div class="flex flex-col items-center gap-1.5">
+          <div id="ind-step-3" class="w-8 h-8 rounded-full bg-parchment border-2 border-parchmentBorder text-retroTeal font-bold flex items-center justify-center">3</div>
+          <span class="text-retroTeal/60" id="txt-step-3">Proposal</span>
+        </div>
+      </div>
+
+      <!-- Multistep Form -->
+      <form id="hack-form" onsubmit="window.handleRegistration(event)" class="space-y-4">
+        
+        <!-- Step 1: Team details -->
+        <div class="form-step active" id="step-panel-1">
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">Team Name *</label>
+              <input required type="text" id="reg-team-name" placeholder="e.g. InnovateX" class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm interactive-hover font-medium" />
+            </div>
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">Team Size *</label>
+              <select id="reg-team-size" class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm interactive-hover font-medium">
+                <option value="3">3 Members</option>
+                <option value="4">4 Members</option>
+                <option value="5">5 Members</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-end mt-6">
+            <button type="button" onclick="window.nextStep(2)" class="px-6 py-2.5 rounded-xl font-bold bg-terracotta text-white hover:bg-terracottaDark shadow-[3px_3px_0px_#1b3b4b] transition flex items-center gap-1.5 interactive-hover">
+              <span>Continue</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Leader details -->
+        <div class="form-step" id="step-panel-2">
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">Leader Full Name *</label>
+              <input required type="text" id="reg-leader-name" placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm interactive-hover font-medium" />
+            </div>
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">Leader Email *</label>
+              <input required type="email" id="reg-leader-email" placeholder="leader@college.edu" class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm interactive-hover font-medium" />
+            </div>
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">College/University Name *</label>
+              <input required type="text" id="reg-leader-college" placeholder="Erode Sengunthar Engineering College, etc." class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm interactive-hover font-medium" />
+            </div>
+          </div>
+          <div class="flex justify-between mt-6">
+            <button type="button" onclick="window.nextStep(1)" class="px-5 py-2.5 rounded-xl border-2 border-retroTeal/30 bg-parchment text-retroTeal hover:bg-parchmentDark transition flex items-center gap-1.5 interactive-hover font-bold">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Back
+            </button>
+            <button type="button" onclick="window.nextStep(3)" class="px-6 py-2.5 rounded-xl font-bold bg-terracotta text-white hover:bg-terracottaDark shadow-[3px_3px_0px_#1b3b4b] transition flex items-center gap-1.5 interactive-hover">
+              <span>Continue</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Proposal Details -->
+        <div class="form-step" id="step-panel-3">
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">Problem Domain *</label>
+              <select id="reg-track" class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm interactive-hover font-medium">
+                <option value="AgriTech & GreenTech 🌱">AgriTech & GreenTech 🌱</option>
+                <option value="Robotics & Drones 🤖">Robotics & Drones 🤖</option>
+                <option value="Healthcare & Assistive Technology 🏥">Healthcare & Assistive Technology 🏥</option>
+                <option value="Sustainable & Clean Technology ♻️">Sustainable & Clean Technology ♻️</option>
+                <option value="Industrial Automation & Smart Manufacturing ⚙️">Industrial Automation ⚙️</option>
+                <option value="AI, Electronics & Intelligent Systems 🧠">AI & Intelligent Systems 🧠</option>
+                <option value="Smart Cities & Mobility 🚗">Smart Cities & Mobility 🚗</option>
+                <option value="Open Innovation 💡">Open Innovation 💡</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">Project Abstract Link (Drive/GitHub) *</label>
+              <input required type="url" id="reg-team-github" placeholder="https://github.com/... or https://drive.google.com/..." class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm interactive-hover font-medium" />
+            </div>
+            <div>
+              <label class="text-xs font-mono font-bold text-retroTeal block mb-1">Project Idea Brief Summary *</label>
+              <textarea required id="reg-idea" rows="3" placeholder="Briefly describe your solution architecture and target impacts..." class="w-full px-4 py-3 rounded-xl bg-parchment border-2 border-parchmentBorder text-retroTeal focus:outline-none focus:border-terracotta text-sm placeholder:text-retroTeal/50 resize-none interactive-hover font-medium"></textarea>
+            </div>
+            <div class="flex items-center gap-2 p-3.5 rounded-xl bg-parchment border-2 border-parchmentBorder">
+              <input type="checkbox" required id="reg-agree" class="w-4 h-4 rounded text-terracotta bg-parchmentLight border-parchmentBorder focus:ring-0 cursor-pointer interactive-hover" />
+              <label for="reg-agree" class="text-xs text-retroTeal font-medium select-none">
+                We agree that all project code & models will be created during the hackathon. *
+              </label>
+            </div>
+          </div>
+          <div class="flex justify-between mt-6">
+            <button type="button" onclick="window.nextStep(2)" class="px-5 py-2.5 rounded-xl border-2 border-retroTeal/30 bg-parchment text-retroTeal hover:bg-parchmentDark transition flex items-center gap-1.5 interactive-hover font-bold">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Back
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl font-bold bg-terracotta text-white hover:bg-terracottaDark shadow-[3px_3px_0px_#1b3b4b] transition flex items-center gap-1.5 interactive-hover">
+              <span>Submit Proposal</span> <i data-lucide="check" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Track Detail overlay Modal -->
+  <div id="track-modal" class="fixed inset-0 z-50 bg-retroTeal/80 backdrop-blur-md hidden flex items-center justify-center p-6">
+    <div class="lux-card bg-parchmentLight p-8 rounded-3xl max-w-2xl w-full border-2 border-terracotta relative shadow-[8px_8px_0px_#1b3b4b] max-h-[90vh] overflow-y-auto">
+      
+      <!-- Close Button -->
+      <button onclick="window.closeTrackModal()" class="absolute top-6 right-6 text-retroTeal/60 hover:text-retroTeal interactive-hover">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div class="flex items-center gap-4 mb-6">
+        <div id="track-modal-icon-container" class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl bg-parchment border-2 border-parchmentBorder shadow-sm">
+          <!-- Icon injected here -->
+        </div>
+        <div>
+          <span class="text-xs font-mono font-bold uppercase tracking-widest text-terracotta">Problem Track Details</span>
+          <h3 id="track-modal-title" class="text-2xl font-syne font-black text-retroTeal mt-0.5">Track Title</h3>
+        </div>
+      </div>
+
+      <div class="space-y-6 text-sm text-retroTeal">
+        <div>
+          <h4 class="font-syne text-retroTeal font-bold text-sm uppercase tracking-wider mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 text-terracotta"></i> Overview & Challenges</h4>
+          <p id="track-modal-desc" class="leading-relaxed font-sans text-retroTeal/85"></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="font-syne text-retroTeal font-bold text-sm uppercase tracking-wider mb-2 flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4 text-retroTeal"></i> Sample Prompts</h4>
+            <ul id="track-modal-prompts" class="list-disc pl-5 space-y-1.5 leading-relaxed text-retroTeal/80 font-sans">
+              <!-- Prompts list -->
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-syne text-retroTeal font-bold text-sm uppercase tracking-wider mb-2 flex items-center gap-2"><i data-lucide="wrench" class="w-4 h-4 text-terracotta"></i> Recommended Stack</h4>
+            <div id="track-modal-tech" class="flex flex-wrap gap-2 pt-1">
+              <!-- Tech tags -->
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t-2 border-parchmentBorder pt-6 flex justify-end gap-3">
+          <button onclick="window.closeTrackModal()" class="px-5 py-2.5 rounded-xl border-2 border-retroTeal/30 bg-parchment text-retroTeal hover:bg-parchmentDark transition interactive-hover font-bold">
+            Close
+          </button>
+          <a href="https://forms.gle/cXMvHx4oX32pr9wN9" target="_blank" onclick="window.closeTrackModal()" class="px-6 py-2.5 rounded-xl font-bold bg-terracotta text-white hover:bg-terracottaDark shadow-[3px_3px_0px_#1b3b4b] transition interactive-hover flex items-center justify-center gap-1.5">
+            <span>Apply Under Theme</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer (Hacknova Retro Engineering Layout) -->
+  <footer id="footer" class="border-t-2 border-retroTeal/30 py-14 px-4 sm:px-8 bg-parchmentDark relative z-10 text-retroTeal">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <!-- Top Grid: Institution Info & Creative Contact Directory -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Institution & Event Info (Col 5) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="font-syne font-black text-3xl sm:text-4xl text-retroTeal flex items-center gap-2">
+            INNOHACK<span class="text-terracotta">'26</span>
+          </div>
+          <p class="text-xs font-mono font-bold uppercase text-terracotta tracking-wider">
+            Depts. of Robotics & Automation · Mechanical · EIE
+          </p>
+          <div class="p-5 rounded-2xl bg-parchment border-2 border-parchmentBorder shadow-[3px_3px_0px_#1b3b4b]">
+            <h4 class="font-syne font-bold text-retroTeal text-base sm:text-lg">Erode Sengunthar Engineering College <span class="text-terracotta font-extrabold">(Autonomous)</span></h4>
+            <p class="text-xs text-retroTeal/80 font-mono mt-1 leading-relaxed">
+              Approved by AICTE, New Delhi · Permanently Affiliated to Anna University, Chennai · Accredited by NAAC with 'A' Grade
+            </p>
+            <p class="text-xs text-retroTeal/70 font-mono mt-2 font-bold flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta"></i> Thudupathi Post, Perundurai, Erode, Tamil Nadu - 638057
+            </p>
+          </div>
+        </div>
+
+        <!-- Contact Directory Cards (Col 7) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-mono font-bold uppercase tracking-widest text-terracotta flex items-center gap-2">
+              <i data-lucide="phone" class="w-4 h-4 text-terracotta"></i> OFFICIAL EVENT CONTACT DIRECTORY
+            </h4>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Contact Card 1: M. Sanjeev -->
+            <div class="p-5 rounded-2xl bg-parchmentLight border-2 border-terracotta shadow-[4px_4px_0px_#1b3b4b] hover:shadow-[6px_6px_0px_#c85a32] transition group interactive-hover">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-terracotta/15 text-terracotta font-mono font-extrabold text-[10px] uppercase">
+                  Event Director
+                </span>
+                <i data-lucide="phone" class="w-4 h-4 text-terracotta group-hover:scale-110 transition"></i>
+              </div>
+              <h5 class="font-syne font-black text-retroTeal text-lg sm:text-xl">M. Sanjeev</h5>
+              <div class="mt-3 pt-3 border-t border-parchmentBorder flex items-center justify-between">
+                <div>
+                  <div class="text-[9px] font-mono uppercase text-retroTeal/60 font-bold">Direct Mobile</div>
+                  <a href="tel:+919080861148" class="text-sm font-mono font-extrabold text-terracotta hover:underline">+91 90808 61148</a>
+                </div>
+                <a href="tel:+919080861148" class="px-3 py-1.5 rounded-xl bg-terracotta text-white font-syne font-bold text-xs hover:bg-terracottaDark transition flex items-center gap-1 shadow-sm">
+                  <span>Call</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Contact Card 2: R. Rohith -->
+            <div class="p-5 rounded-2xl bg-parchmentLight border-2 border-parchmentBorder shadow-[4px_4px_0px_#1b3b4b] hover:shadow-[6px_6px_0px_#1b3b4b] transition group interactive-hover">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-retroTeal/15 text-retroTeal font-mono font-extrabold text-[10px] uppercase">
+                  Executive Member
+                </span>
+                <i data-lucide="phone" class="w-4 h-4 text-retroTeal group-hover:scale-110 transition"></i>
+              </div>
+              <h5 class="font-syne font-black text-retroTeal text-lg sm:text-xl">R. Rohith</h5>
+              <div class="mt-3 pt-3 border-t border-parchmentBorder flex items-center justify-between">
+                <div>
+                  <div class="text-[9px] font-mono uppercase text-retroTeal/60 font-bold">Direct Mobile</div>
+                  <a href="tel:+919488225531" class="text-sm font-mono font-extrabold text-retroTeal hover:underline">+91 94882 25531</a>
+                </div>
+                <a href="tel:+919488225531" class="px-3 py-1.5 rounded-xl bg-retroTeal text-white font-syne font-bold text-xs hover:bg-retroTealDark transition flex items-center gap-1 shadow-sm">
+                  <span>Call</span> <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Official Email Banner Card -->
+          <div class="p-4 rounded-2xl bg-parchment border-2 border-parchmentBorder flex flex-col sm:flex-row items-center justify-between gap-3 shadow-[3px_3px_0px_#1b3b4b]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-terracotta/10 border border-terracotta/30 flex items-center justify-center text-terracotta shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-[10px] font-mono uppercase text-retroTeal/60 font-bold">Official Email Contact</div>
+                <div class="text-sm font-mono font-black text-terracotta">Innohack26@gmail.com</div>
+              </div>
+            </div>
+            <a href="mailto:Innohack26@gmail.com" class="px-4 py-2 rounded-xl bg-parchmentLight border border-parchmentBorder text-retroTeal font-syne font-bold text-xs hover:bg-parchmentDark transition flex items-center gap-1.5 shrink-0 interactive-hover">
+              <span>Send Email</span> <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-terracotta"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Bottom Footer Bar -->
+      <div class="pt-6 border-t border-parchmentBorder flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left text-xs font-mono font-bold text-retroTeal/70">
+        <div>© 2026 INNOHACK '26 · CODE · INNOVATE · AUTOMATE · IMPACT</div>
+        
+        <!-- Post Credits / Developer Badge -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-parchment border border-parchmentBorder text-retroTeal text-xs font-mono shadow-sm">
+          <span>⚡ Developed by</span>
+          <a href="https://www.linkedin.com/in/rohith-r-461967302?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" class="text-terracotta hover:underline font-extrabold flex items-center gap-0.5 interactive-hover">
+            <span>Rohith R</span>
+            <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+          </a>
+          <span>&</span>
+          <a href="https://www.linkedin.com/in/kishore-ramu/" target="_blank" class="text-terracotta hover:underline font-extrabold flex items-center gap-0.5 interactive-hover">
+            <span>Kishore Ram</span>
+            <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://forms.gle/cXMvHx4oX32pr9wN9" target="_blank" class="hover:text-terracotta transition">Register Now</a>
+          <span>·</span>
+          <a href="https://chat.whatsapp.com/CFnmH4QfqFo3ijpJb76fGe" target="_blank" class="hover:text-terracotta transition">WhatsApp Group</a>
+          <span>·</span>
+          <a href="https://maps.app.goo.gl/k9V4S8f1rDdQf3Lh8" target="_blank" class="hover:text-terracotta transition">Campus Map</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
